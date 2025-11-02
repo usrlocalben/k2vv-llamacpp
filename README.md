@@ -35,7 +35,7 @@ I happened to clone K2VV at f0e5198, and did not notice these issues until later
 - Dataset (samples.jsonl) is from f0e5198
 - Reference values (README.md) is from 1cbe205
 
-Curiously, the 2000-sample dataset curious contains duplicate rows:
+Curiously, the 2000-sample dataset contains duplicate rows:
 ```
 % wc -l samples.jsonl
 2000 samples.jsonl
