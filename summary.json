@@ -1,0 +1,13 @@
+{
+    "model": "kimi-k2-0905-preview",
+    "success_count": 2000,
+    "failure_count": 0,
+    "finish_stop": 1387,
+    "finish_tool_calls": 575,
+    "finish_others": 38,
+    "finish_others_detail": {
+        "length": 38
+    },
+    "schema_validation_error_count": 0,
+    "successful_tool_call_count": 575
+}
