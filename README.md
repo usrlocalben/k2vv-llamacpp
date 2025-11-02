@@ -204,7 +204,7 @@ similarity = (1 - (math.sqrt(sum((baseline[k] - summary[k])**2
 ### Bonus: partial results for ik_llama + Q4,Q4,Q6 MoE
 I started running my usual setup, Q8-offload + gate/up/down=Q4/Q4/Q6 w/ik_llama. The preliminary results gave a _very_ dim outlook since I had not yet noticed the README.md/samples.jsonl discrepancies noted above. Given the poor results, I switched to Q8 to build a baseline before any quants. I also switched to mainline llama.cpp as I intended to compare llama.cpp implementations as well.
 
-Here's n=419 vs. linear scaled-down reference values.
+Here is n=419 vs. linear scaled-down reference values.
 ```
 {
   "model": "kimi-k2-0905-preview",
@@ -220,3 +220,14 @@ Here's n=419 vs. linear scaled-down reference values.
 similarity score: 99.09
 ```
 
+
+### Additional note about K2 GGUFs
+At the time K2 was new, at least two different people had concurrent WiP towards conversion scripts and llama.cpp support. I recall much of the noise in the WiP development was around the tokenizer, but some of the details are fuzzy now.
+Comparing some of the common GGUFs available, there is variation in tokens, both string/num table and special-token assignments.
+I first noticed this when trying to use jukofyork's DRAFT models, which would not bind with e.g. ubergarm's quants due to special-token mismatches.
+
+Unsloth's GGUFs include dubious "chat-template fixes," which AFAIK are not described in detail, and are perhaps inconsistent with trying to reproduce the reference platform.
+
+Additionally, the OEM (Moonshot AI) has updated the tokenizer and chat-template at various times since the model's initial release. I don't get the impression that GGUF vendors produce updates in repsonse to upstream changes.
+
+The _build-from-source_ approach described above is in repsponse to this situation.
